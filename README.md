@@ -1,6 +1,6 @@
 # VA Hub Training
 
-A static, responsive virtual assistant academy with 197 English lessons, Taglish explanations, pro tips, exercises, quizzes, templates, and client simulations.
+A static, responsive virtual assistant academy with 199 English lessons, Taglish explanations, pro tips, exercises, quizzes, templates, and client simulations.
 
 ## Run locally
 
