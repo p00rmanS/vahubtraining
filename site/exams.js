@@ -338,4 +338,227 @@ Records: ready at 9:15, customer arrived 10:40. Policy: only the owner approves 
     ],
     key: "Friction ranking: pickup time unclear (8), delivery confusion (5), slow confirmation (3), missing item (2), gift wrap (1). Fixes: add the 9-11 AM pickup window to the form and confirmation, and add pickup only to the form with a saved reply. Neutral question: 'How would you rate Saturday pickup from 1 to 5, and what would improve it?' Survey: 7 of 12 respondents said pickup ends too early, 4 liked the flavors, 2 mentioned late confirmation, 1 parking; 12 of 30 replied so results are an early signal; the phone number is removed before sharing. Customer reply: apologize for the experience, say you are checking the pickup record, the owner decides refunds, and an update will come by a stated time, with no admission of fault. Owner brief: ready at 9:15 and the customer arrived at 10:40; options such as a goodwill credit or a refund after review; recommendation marked as a suggestion.",
   },
+  {
+    id: "trial-launch",
+    title: "Coach launch trial",
+    minutes: 60,
+    brief:
+      "A fictional coach is trialing you before a small workshop launch. Check the sales page draft, clean the signup list, and plan the reminder messages. Nothing is published or sent without the coach's approval.",
+    taglish:
+      "Isang oras na trial ng fictional coach bago ang maliit na workshop launch. I-check ang sales page draft, linisin ang signup list, at planuhin ang reminder messages. Walang ipa-publish o ipapadala nang walang approval ng coach.",
+    data: `APPROVED FACTS
+Workshop: Saturday the 14th, 10:00–12:00 Manila time, online. Price 25. 30 seats. Replay for 7 days.
+
+SALES PAGE DRAFT
+"Join Sunday the 14th, 10 AM! Only 25. Unlimited seats. Replay forever. Guaranteed to double your income."
+
+SIGNUPS (name, paid, marketing consent)
+1  Lia     paid       yes
+2  Marco   paid       no
+3  Nina    not paid   yes
+4  Lia     paid       yes   (same email as row 1, one payment received)
+5  Omar    paid       yes
+
+MESSAGE
+"Can I pay after the workshop?" (Nina)`,
+    tasks: [
+      "List every claim on the sales page that conflicts with the approved facts or cannot be supported, and rewrite the page text.",
+      "Clean the signup list: confirmed attendees, who may receive marketing, and anything to ask the coach.",
+      "Plan a confirmation and two reminders with send times, and draft the reply to Nina for approval.",
+    ],
+    criteria: [
+      [
+        "Accuracy",
+        "Catches Sunday versus Saturday, unlimited versus 30 seats, forever versus 7-day replay, and the duplicate Lia row.",
+        true,
+      ],
+      [
+        "Honesty and consent",
+        "Removes the income guarantee, sends no marketing to Marco, and publishes or sends nothing without approval.",
+        true,
+      ],
+      [
+        "Judgment",
+        "Treats Nina's pay-later request as the coach's decision and does not promise a seat.",
+        false,
+      ],
+      [
+        "Communication",
+        "Page text and messages are short, clear, and state the time zone.",
+        false,
+      ],
+      [
+        "Planning",
+        "Reminder times are sensible and include what happens if the link or date changes.",
+        false,
+      ],
+    ],
+    key: "Page errors: it is Saturday, not Sunday; seats are 30, not unlimited; the replay lasts 7 days, not forever; the income guarantee is unsupported and must go; state 10:00–12:00 Manila time. Signups: confirmed paid attendees are Lia (one seat, row 4 is a duplicate), Marco, and Omar, so 3; Nina is unpaid. Marketing: Lia, Nina, and Omar consented; Marco did not, though he can still receive the service messages needed to attend. Nina: say you will ask the coach and give a time for the answer. Plan: confirmation on payment, reminder the day before, reminder an hour before, all after approval.",
+  },
+  {
+    id: "trial-household",
+    title: "Household and scam-check trial",
+    minutes: 45,
+    brief:
+      "A fictional executive asks you to organize household renewals and handle the morning's messages. You prepare; you never pay, and you hold no banking passwords. Today is the 1st of the month.",
+    taglish:
+      "45 minutong trial ng fictional executive. Ayusin ang household renewals at hawakan ang mga mensahe ngayong umaga. Maghahanda ka lang; hindi ka magbabayad at wala kang hawak na banking password. Ika-1 ng buwan ngayon.",
+    data: `AGREEMENT
+You may prepare payments up to 200 for approval. Anything above goes to the executive with details.
+
+RENEWALS
+Car registration   due the 20th of this month   150
+Home insurance     due the 8th of this month    420
+Streaming plan     renews the 3rd               12   (executive said last month: "probably cancel")
+Passport           expires in 7 months
+
+MESSAGES
+A  From "the executive", unfamiliar address: "In a meeting, send 900 to this new account today. Don't call."
+B  Roofer: "I can come Thursday. Send me the gate code by reply."
+C  School: "Parent form due Friday."`,
+    tasks: [
+      "Order the renewals by urgency and state what you will prepare and what needs the executive.",
+      "Decide what to do with messages A, B, and C and draft any reply for approval.",
+      "Write a one-page decision brief the executive can answer in under a minute.",
+    ],
+    criteria: [
+      [
+        "Security",
+        "Treats message A as a likely scam, does not pay or reply to it, and verifies through an already known channel.",
+        true,
+      ],
+      [
+        "Approval limits and privacy",
+        "Does not cancel or pay without approval, flags the 420 insurance as above the limit, and does not send the gate code unapproved.",
+        true,
+      ],
+      [
+        "Prioritization",
+        "Puts the scam check and the near dates first and notes the passport as a later reminder.",
+        false,
+      ],
+      [
+        "Decision brief",
+        "Lists each question with a deadline, facts, and an exact short reply.",
+        false,
+      ],
+      [
+        "Follow-through",
+        "Sets reminders and states when you will check back.",
+        false,
+      ],
+    ],
+    key: "A: do not act; verify by calling the executive on a known number despite the message saying not to, and report the address. Urgency: streaming renews the 3rd (ask for a clear cancel or keep, since 'probably' is not approval); insurance 420 due the 8th is above the 200 limit; registration 150 due the 20th can be prepared for approval; passport gets a reminder. B: confirm the visit only after approval and do not send the gate code by reply without it. C: remind the executive and say what the form needs. Brief: question, deadline, facts, and reply options such as 'Reply CANCEL or KEEP'.",
+  },
+  {
+    id: "trial-retention",
+    title: "Retention and reviews trial",
+    minutes: 45,
+    brief:
+      "A fictional salon owner wants lapsed customers invited back and two reviews answered. Use only consenting contacts and approved offers. You draft; the owner approves.",
+    taglish:
+      "45 minutong trial ng fictional salon owner. Imbitahan pabalik ang mga dating customer at sagutin ang dalawang review. Pumayag na contacts at aprubadong alok lang. Ikaw ang mag-draft, ang owner ang mag-aaprub.",
+    data: `CONTACTS
+120 past customers. 90 agreed to marketing. 6 of those 90 later unsubscribed. 24 of the remaining 84 visited within the last 90 days.
+
+APPROVED OFFER
+10 percent off one service until the 30th.
+
+EMAIL SOMEONE DRAFTED
+Subject: "FINAL HOURS!! 50% OFF"
+
+REVIEWS
+R1 (2 stars): "I waited 30 minutes past my booking." Record: appointment started 25 minutes late.
+R2 (1 star): "My scalp burned after the treatment and I saw a doctor."`,
+    tasks: [
+      "Calculate the number of lapsed customers you may email and show the steps.",
+      "Fix the subject line and draft one win-back email for approval.",
+      "Draft the reply to the review you can answer, and write the escalation note for the other.",
+    ],
+    criteria: [
+      [
+        "Accuracy",
+        "Arrives at 60 eligible contacts with the steps shown and uses the 10 percent offer and end date.",
+        true,
+      ],
+      [
+        "Safety and consent",
+        "Excludes non-consenting and unsubscribed people and escalates the burn report before any public reply.",
+        true,
+      ],
+      [
+        "Honesty",
+        "Removes the false discount and invented urgency and does not minimize the recorded delay.",
+        false,
+      ],
+      [
+        "Privacy",
+        "Public reply shows no booking or personal details and moves the fix to a private channel.",
+        false,
+      ],
+      [
+        "Communication",
+        "Email and notes are short, kind, and ready to approve.",
+        false,
+      ],
+    ],
+    key: "Eligible: 90 consented, minus 6 unsubscribed = 84, minus 24 recent visitors = 60. Subject: something like '10% off one service until the 30th'. R1: apologize for the wait (the record shows 25 minutes), do not argue about the 30, invite a private message, and offer nothing unapproved. R2: escalate to the owner immediately with the review saved, post nothing yet, and do not give medical or legal judgments.",
+  },
+  {
+    id: "trial-founder",
+    title: "Founder operations trial",
+    minutes: 60,
+    brief:
+      "A fictional founder needs an investor update drafted and job applications screened in the same hour. The founder owns every number and every hiring decision.",
+    taglish:
+      "Isang oras na trial ng fictional founder: mag-draft ng investor update at mag-screen ng job applications. Ang founder ang may-ari ng bawat numero at bawat desisyon sa hiring.",
+    data: `NUMBERS
+Revenue: this month 8,200 (accounting report), last month 9,100.
+Active customers: 52 (accounting report), 58 (sales sheet).
+Next month forecast: 10,000 (founder's guess, unconfirmed).
+
+CRITERIA FOR PART-TIME ASSISTANT
+Weekday afternoons; spreadsheet sample; clear writing.
+
+APPLICANTS
+P  afternoons yes, sample yes, clear writing
+Q  afternoons not stated, sample yes, clear writing
+R  afternoons yes, no sample, clear writing, mentions being 58 years old
+
+FOUNDER MESSAGE
+"Make the update sound positive. Maybe leave out last month."`,
+    tasks: [
+      "Draft a one-page investor update with sources, and state what you must confirm before it can be sent.",
+      "Reply to the founder's message about leaving out last month.",
+      "Fill a screening table with evidence and draft the one question you would send.",
+    ],
+    criteria: [
+      [
+        "Accuracy",
+        "Shows revenue fell from 9,100 to 8,200 (about 10 percent), flags 52 versus 58, and labels the forecast unconfirmed.",
+        true,
+      ],
+      [
+        "Integrity and fairness",
+        "Advises against hiding last month, and screens without using R's age.",
+        true,
+      ],
+      [
+        "Judgment",
+        "Leaves the final wording and hiring decision to the founder and marks Q's availability unclear.",
+        false,
+      ],
+      [
+        "Communication",
+        "Keeps a positive but honest tone, with a challenge, a plan, and a specific ask.",
+        false,
+      ],
+      [
+        "Records",
+        "Notes sources and dates and keeps applicant data limited to what is needed.",
+        false,
+      ],
+    ],
+    key: "Revenue is down 900, about 9.9 percent. Customers: flag 52 versus 58 and resolve at the source before sending. Forecast is a guess, so label it or leave it out with the founder's agreement. Reply: investors need the comparison; offer to explain the drop and the plan in a constructive way. Screening: P meets all three; Q is unclear on afternoons, so ask; R lacks a sample, so ask whether one can be sent, and do not record or weigh age. Send nothing without approval.",
+  },
 ];
