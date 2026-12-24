@@ -433,6 +433,7 @@ button.quiet:hover:not(:disabled) {
 }
 
 input[type="search"],
+input[type="text"],
 select,
 textarea {
   font: inherit;
@@ -442,12 +443,14 @@ textarea {
   border-radius: 4px;
 }
 input[type="search"],
+input[type="text"],
 select {
   min-height: 46px;
   padding: 8px 12px;
   max-width: 100%;
 }
 input[type="search"]:focus-visible,
+input[type="text"]:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: none;
@@ -2066,4 +2069,28 @@ a.button.cta:hover {
 }
 a.button.cta:hover svg {
   translate: 4px 0;
+}
+
+/* Mistake journal */
+.trap-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 8px 0 18px;
+}
+.trap-field input {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.trap-list {
+  list-style: none;
+  padding: 0;
+}
+.trap-list li {
+  border-top: 2px solid var(--ink);
+  padding: 14px 0;
+}
+.trap-text {
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }

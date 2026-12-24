@@ -64,6 +64,8 @@ function bar(value) {
 }
 
 const PAGE_TAGLISH = {
+  "Mistake journal.":
+    "Pagkatapos ng trial o totoong gawain, isulat ang isang bagay na muntik mong hindi nakita. Babalik ito sa daily review hanggang tumatak sa isip mo.",
   "A plan you can follow.":
     "Gamitin ang 12 linggo bilang gabay, hindi bilang pamatay na deadline. Lumipat sa susunod kapag pasado na ang practice mo sa checks, hindi lang dahil lumipas ang petsa.",
   "Your working toolkit.":
@@ -166,18 +168,24 @@ function startSession() {
   if (!session.ids.length) session.finished = true;
 }
 
-function emptySessionCard() {
+function emptySessionCard(trapNote = "") {
   return `<section class="session-card reveal">
       <p class="kicker">Daily session</p>
       <h2>Your daily session is waiting</h2>
       <p>Finish your first lesson and your sessions will appear here.</p>
       ${tl("Tapusin ang una mong lesson at lalabas dito ang mga daily session mo.")}
       <div class="toolbar"><button class="cta" data-action="browse">Browse courses${ICONS.arrow}</button></div>
+      ${trapNote}
     </section>`;
 }
 
 function sessionCard() {
-  if (!completedCount() && !weakLessons().length) return emptySessionCard();
+  const traps = dueTraps().length;
+  const trapNote = traps
+    ? `<p><a href="#session">${traps} journal trap${traps === 1 ? "" : "s"} to recall</a></p>`
+    : "";
+  if (!completedCount() && !weakLessons().length)
+    return emptySessionCard(trapNote);
   const due = dueLessons().length;
   const next = nextReviewDate();
   const ready = Math.min(due, SESSION_SIZE);
@@ -187,6 +195,7 @@ function sessionCard() {
       <p>${due ? "A few minutes of review now keeps what you learned from fading." : next ? `Your next review is ready on ${esc(next)}.` : "Finish more lessons to add review questions."}</p>
       ${tl(due ? "Ilang minutong review ngayon para hindi mawala ang natutunan mo." : "Tapos na ang review mo ngayon. Bumalik bukas o tapusin ang susunod na lesson.")}
       <div class="toolbar">${due ? `<button class="cta" data-action="start-session">Start today's session${ICONS.arrow}</button>` : `<button data-action="browse">Browse courses</button>`}</div>
+      ${trapNote}
     </section>`;
 }
 
@@ -661,6 +670,7 @@ function examPage() {
       const summary = examSummary(exam);
       return `<section class="card sim reveal" id="${esc(exam.id)}"><span class="pill">${exam.minutes} minutes</span><h2>${esc(exam.title)}</h2><p>${esc(exam.brief)}</p>${tl(exam.taglish)}
         <div class="timer-row"><span class="timer" data-timer="${esc(exam.id)}" role="timer" aria-live="off">${exam.minutes}:00</span><button data-action="start-timer" data-id="${esc(exam.id)}">Start timer</button><button class="quiet" data-action="stop-timer" data-id="${esc(exam.id)}">Stop</button></div>
+        ${trapFieldHtml(exam.id)}
         <h3>Your score history</h3><div id="history-${esc(exam.id)}">${examHistoryHtml(exam)}</div>
         <h3>Materials</h3><pre>${esc(exam.data)}</pre>
         <h3>Your tasks</h3><ol class="steps">${exam.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>
@@ -717,7 +727,14 @@ const ROUTES = {
   ready: { view: readyPage, title: "Readiness check" },
   memory: { view: memoryPage, title: "Make it stick" },
   showcase: { view: showcasePage, title: "Portfolio showcase" },
-  session: { view: sessionPage, title: "Daily review" },
+  session: {
+    view: () => {
+      sessionPage();
+      app.innerHTML += trapReviewHtml();
+    },
+    title: "Daily review",
+  },
+  journal: { view: journalPage, title: "Mistake journal" },
   tips: { view: tipsPage, title: "Real-life tips" },
   portfolio: { view: portfolioPage, title: "Portfolio tracker" },
   exam: { view: examPage, title: "Mock trials" },
@@ -963,6 +980,27 @@ const ACTIONS = {
   },
   "check-quiz": (el) => checkQuiz(el.dataset.id),
   "print-showcase": () => window.print(),
+  "add-trap": (el) => {
+    const input = $("#trap-" + (el.dataset.id || "new"));
+    if (!input || !addTrap(input.value, el.dataset.id)) return;
+    // Stay in place on trial pages so a running timer is not reset.
+    input.value = "";
+    if (currentRoute() === "journal") rerender("#trap-new");
+  },
+  "delete-trap": (el) => {
+    if (!confirm("Delete this trap from your journal?")) return;
+    state.journal = state.journal.filter((t) => t.id !== el.dataset.id);
+    persist();
+    rerender("h1");
+  },
+  "trap-known": (el) => {
+    reviewTrap(el.dataset.id, true);
+    rerender("h1");
+  },
+  "trap-forgot": (el) => {
+    reviewTrap(el.dataset.id, false);
+    rerender("h1");
+  },
   "toggle-complete": (el) => toggleComplete(el.dataset.id),
   "copy-template": (el) => copyTemplate(Number(el.dataset.id)),
   export: exportProgress,
@@ -1061,6 +1099,13 @@ document.addEventListener("change", (event) => {
   }
 });
 
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  if (event.target.dataset?.trap === undefined) return;
+  event.preventDefault();
+  ACTIONS["add-trap"]({ dataset: { id: event.target.dataset.trap } });
+});
+
 document.addEventListener("input", (event) => {
   const t = event.target;
   if (t.id === "lesson-search") filterLessons();
@@ -1074,7 +1119,12 @@ document.addEventListener("input", (event) => {
 
 // Another tab changed progress: refresh unless the user is mid-edit.
 document.addEventListener("va:state-external", () => {
-  if (document.activeElement?.matches("textarea, input[type=search]")) return;
+  if (
+    document.activeElement?.matches(
+      "textarea, input[type=search], input[type=text]",
+    )
+  )
+    return;
   rerender();
 });
 
