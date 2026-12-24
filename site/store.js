@@ -18,6 +18,8 @@ const examById = new Map(exams.map((exam) => [exam.id, exam]));
 const MAX_ACTIVITY_DAYS = 400;
 const MAX_HISTORY = 120;
 const MAX_MISSES = 9;
+const MAX_TRAPS = 100;
+const MAX_TRAP_LENGTH = 200;
 
 const isPlainObject = (value) =>
   value !== null && typeof value === "object" && !Array.isArray(value);
@@ -116,6 +118,37 @@ function sanitizeState(raw) {
         value <= MAX_MISSES
       )
         misses[key] = value;
+  const journal = [];
+  const trapIds = new Set();
+  if (Array.isArray(source.journal))
+    for (const entry of source.journal) {
+      if (journal.length >= MAX_TRAPS) break;
+      if (
+        !isPlainObject(entry) ||
+        typeof entry.id !== "string" ||
+        !/^t[0-9a-z]{1,20}$/.test(entry.id) ||
+        trapIds.has(entry.id) ||
+        typeof entry.text !== "string" ||
+        !entry.text.trim() ||
+        !Number.isInteger(entry.box) ||
+        entry.box < 1 ||
+        entry.box > 5 ||
+        typeof entry.added !== "string" ||
+        !DAY_KEY.test(entry.added) ||
+        typeof entry.due !== "string" ||
+        !DAY_KEY.test(entry.due)
+      )
+        continue;
+      trapIds.add(entry.id);
+      journal.push({
+        id: entry.id,
+        text: entry.text.slice(0, MAX_TRAP_LENGTH),
+        source: examById.has(entry.source) ? entry.source : "",
+        added: entry.added,
+        box: entry.box,
+        due: entry.due,
+      });
+    }
   const activity = Array.isArray(source.activity)
     ? [
         ...new Set(
@@ -142,6 +175,7 @@ function sanitizeState(raw) {
     reviews,
     history,
     misses,
+    journal,
     activity,
     pace: source.pace === "24" ? "24" : "12",
     lastLesson: lessonById.has(source.lastLesson) ? source.lastLesson : null,

@@ -382,6 +382,21 @@ assert.equal(
   ),
   0,
 );
+const trap = {
+  id: "t1",
+  text: "Check the date",
+  source: "bogus",
+  added: "2026-10-15",
+  box: 1,
+  due: "2026-10-16",
+};
+store.trapInput = {
+  journal: [trap, trap, { ...trap, id: "<x>" }, { ...trap, id: "t2", box: 9 }],
+};
+assert.deepEqual(
+  clean(vm.runInContext("sanitizeState(trapInput).journal", store)),
+  [{ ...trap, source: "" }],
+);
 assert(fs.existsSync(path.join(site, "sw.js")), "sw.js is missing");
 assert(
   !/eval\(|new Function|importScripts/.test(read("sw.js")),
